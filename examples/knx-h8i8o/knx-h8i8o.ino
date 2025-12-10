@@ -61,7 +61,8 @@ ISR_IN(15,1);
 ISR_IN(16,1);
 ISR_IN(17,1);
 
-const uint32_t pinTbl[NUMIOS] = {PA15, PB3, PB4, PB5, PB6, PB7, PB8, PB9, PC13, PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PB0};
+const uint32_t pinTbl[NUMIOS] = {PE1, PE2, PE3, PE4, PE5, PE6, PE7, PE8, PE13, PE14, PE15, PB13, PB14, PB15, PD8, PD9, PD10, PD11};
+//const uint32_t pinTbl[NUMIOS] = {PA15, PB3, PB4, PB5, PB6, PB7, PB8, PB9, PC13, PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PB0};
 void (*inCbTbl[NUMIOS * 2])(void) = {isrIn0_0, isrIn1_0, isrIn2_0, isrIn3_0, isrIn4_0, isrIn5_0, isrIn6_0, isrIn7_0, isrIn8_0, isrIn9_0, isrIn10_0, isrIn11_0, isrIn12_0, isrIn13_0, isrIn14_0, isrIn15_0, isrIn16_0, isrIn17_0, isrIn0_1, isrIn1_1, isrIn2_1, isrIn3_1, isrIn4_1, isrIn5_1, isrIn6_1, isrIn7_1, isrIn8_1, isrIn9_1, isrIn10_1, isrIn11_1, isrIn12_1, isrIn13_1, isrIn14_1, isrIn15_1, isrIn16_1, isrIn17_1};
 volatile uint16_t val[NUMIOS];
 uint32_t lastEvent[NUMIOS];
@@ -130,6 +131,32 @@ void setup()
 {
     // read adress table, association table, groupobject table and parameters from eeprom
     knx.readMemory();
+
+
+//       // Seed các định danh phải khớp .knxprod
+//   knx.manufacturerId(0x00FA); // M-00FA
+
+//   // Serial ổn định (dùng UID chip hoặc của bạn)
+//   knx.bauNumber(knx.platform().uniqueSerialNumber());
+
+//   // HardwareType 6 byte: chọn giá trị ổn định (chỉ cần nhất quán giữa các build)
+//   // Ví dụ mã hóa "2023 / hw ver 1"
+//   const uint8_t hwType[6] = {0x20, 0x23, 0x00, 0x00, 0x00, 0x01};
+//   knx.hardwareType(hwType);
+
+//   // Hardware Version (sử dụng 1 theo .knxprod)
+//   knx.version(1);
+
+//   // OrderNumber theo product: "H8I8O" (chuỗi 10 byte, pad bằng space)
+//   const uint8_t order[10] = {'H','8','I','8','O',' ',' ',' ',' ',' '};
+//   knx.orderNumber(order);
+
+
+//   //Ghi header NV (apiVersion/manufacturerId/hardwareType/version) để ETS nhận diện
+//   knx.writeMemory();
+
+
+
 
     // print values of parameters if device is already configured
     if (knx.configured())

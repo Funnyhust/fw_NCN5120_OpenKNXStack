@@ -12,8 +12,8 @@
 #include <stdlib.h>
 #include <limits.h>
 
-#define WIFI_SSID      "your_ssid"
-#define WIFI_PASS      "your_password"
+#define WIFI_SSID      "ALL LUMI"
+#define WIFI_PASS      "lumivn274"
 #define MASK_VERSION   0x07B0
 
 static const char *TAG = "knx-demo";
@@ -128,8 +128,8 @@ extern "C" void app_main(void) {
     knxPlatform.knxUartBaudRate(19200); // Set baud rate (can be changed to other values like 9600, 38400, etc.)
     knxPlatform.setupUart();
 
-    // Set button ISR
-    knx.setButtonISRFunction(myButtonPressed);
+    // Set button ISR    knx.setButtonISRFunction(myButtonPressed);
+
 
     // Read KNX memory (address table, etc.)
     knx.readMemory();

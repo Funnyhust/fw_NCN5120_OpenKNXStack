@@ -43,7 +43,7 @@ void setup(void)
     
     if (knx.configured())
     {
-		
+	
         cyclSend = knx.paramInt(0);
         Serial.print("Zykl. send:");
         Serial.println(cyclSend);
